@@ -1,0 +1,145 @@
+<section class="showcase">
+  <h1>Angular Aria Showcase</h1>
+  <p class="description">
+    Angular Aria is a collection of headless, accessible directives that implement common WAI-ARIA
+    patterns. The directives handle keyboard interactions, ARIA attributes, focus management, and
+    screen reader support.
+  </p>
+
+  <!-- Tabs Example -->
+  <div class="example-section">
+    <h2>Tabs Example</h2>
+    <p class="hint">Use arrow keys to navigate, Enter/Space to select</p>
+
+    <div ngTabs class="tabs-container">
+      <ul ngTabList [(selectedTab)]="selectedTab" class="tab-list">
+        <li ngTab value="overview" class="tab" #overviewTab="ngTab">
+          <span [class.selected]="overviewTab.selected()">Overview</span>
+        </li>
+        <li ngTab value="features" class="tab" #featuresTab="ngTab">
+          <span [class.selected]="featuresTab.selected()">Features</span>
+        </li>
+        <li ngTab value="usage" class="tab" #usageTab="ngTab">
+          <span [class.selected]="usageTab.selected()">Usage</span>
+        </li>
+      </ul>
+
+      <div ngTabPanel value="overview" class="tab-panel" #overviewPanel>
+        <ng-template ngTabContent>
+          <h3>What is Angular Aria?</h3>
+          <p>
+            Angular Aria provides accessible, headless UI primitives for building custom design
+            systems. It handles all the complex accessibility requirements so you can focus on
+            styling and business logic.
+          </p>
+        </ng-template>
+      </div>
+
+      <div ngTabPanel value="features" class="tab-panel" #featuresPanel>
+        <ng-template ngTabContent>
+          <h3>Key Features</h3>
+          <ul>
+            <li>Keyboard Navigation - Arrow keys, Home, End support</li>
+            <li>Screen Reader Support - Proper ARIA attributes</li>
+            <li>Focus Management - Roving tabindex or activedescendant</li>
+            <li>RTL Support - Right-to-left language navigation</li>
+          </ul>
+        </ng-template>
+      </div>
+
+      <div ngTabPanel value="usage" class="tab-panel" #usagePanel>
+        <ng-template ngTabContent>
+          <h3>Getting Started</h3>
+          <p>Install with: <code>npm install &#64;angular/aria</code></p>
+          <p>Then import the directives you need and use them in your templates!</p>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toolbar Example -->
+  <div class="example-section">
+    <h2>Toolbar Example</h2>
+    <p class="hint">Use arrow keys to navigate between buttons</p>
+
+    <div ngToolbar orientation="horizontal" [(values)]="toolbarValues" class="toolbar">
+      <!-- Single action buttons -->
+      <button ngToolbarWidget value="save" class="toolbar-btn" type="button">💾 Save</button>
+      <button ngToolbarWidget value="print" class="toolbar-btn" type="button">🖨️ Print</button>
+
+      <span class="separator"></span>
+
+      <!-- Alignment group (radio-like) -->
+      <div ngToolbarWidgetGroup role="radiogroup" aria-label="Text alignment" class="toolbar-group">
+        <button
+          ngToolbarWidget
+          value="left"
+          class="toolbar-btn"
+          #leftBtn="ngToolbarWidget"
+          type="button"
+          [class.selected]="leftBtn.selected()"
+        >
+          ⬅️ Left
+        </button>
+        <button
+          ngToolbarWidget
+          value="center"
+          class="toolbar-btn"
+          #centerBtn="ngToolbarWidget"
+          type="button"
+          [class.selected]="centerBtn.selected()"
+        >
+          ↔️ Center
+        </button>
+        <button
+          ngToolbarWidget
+          value="right"
+          class="toolbar-btn"
+          #rightBtn="ngToolbarWidget"
+          type="button"
+          [class.selected]="rightBtn.selected()"
+        >
+          ➡️ Right
+        </button>
+      </div>
+
+      <span class="separator"></span>
+
+      <!-- Formatting group (multi-select) -->
+      <div ngToolbarWidgetGroup [multi]="true" aria-label="Text formatting" class="toolbar-group">
+        <button
+          ngToolbarWidget
+          value="bold"
+          class="toolbar-btn"
+          #boldBtn="ngToolbarWidget"
+          type="button"
+          [class.selected]="boldBtn.selected()"
+        >
+          <strong>B</strong>
+        </button>
+        <button
+          ngToolbarWidget
+          value="italic"
+          class="toolbar-btn"
+          #italicBtn="ngToolbarWidget"
+          type="button"
+          [class.selected]="italicBtn.selected()"
+        >
+          <em>I</em>
+        </button>
+        <button
+          ngToolbarWidget
+          value="underline"
+          class="toolbar-btn"
+          #underlineBtn="ngToolbarWidget"
+          type="button"
+          [class.selected]="underlineBtn.selected()"
+        >
+          <u>U</u>
+        </button>
+      </div>
+    </div>
+
+    <div class="toolbar-status"><strong>Selected values:</strong> {{ toolbarValues() | json }}</div>
+  </div>
+</section>

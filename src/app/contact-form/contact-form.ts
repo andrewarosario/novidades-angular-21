@@ -30,9 +30,7 @@ export class ContactForm {
 
   protected readonly submitted = signal(false);
 
-  onSubmit(event: Event) {
-    event.preventDefault();
-
+  onSubmit() {
     if (this.contactForm().valid()) {
       console.log('Form submitted:', this.contactForm().value());
       this.submitted.set(true);
